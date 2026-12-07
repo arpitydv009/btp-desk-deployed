@@ -27,6 +27,7 @@ a { color: var(--accent); }
 .panel-left { justify-self: end; width: 100%; max-width: 300px; }
 .panel-right { justify-self: start; width: 100%; max-width: 300px; }
 .main { display: flex; flex-direction: column; gap: 28px; width: 100%; align-self: center; }
+.main-actions { display: contents; }
 @media (max-width: 1280px) {
   .stage { grid-template-columns: minmax(0, 726px); justify-content: center; }
   .main { order: -1; }
@@ -215,26 +216,51 @@ tr.dim td { opacity: 0.6; }
 }
 
 @media (max-width: 600px) {
-  .stage { padding: 20px 14px; gap: 20px; }
-  .row.split { align-items: stretch; flex-direction: column; gap: 10px; padding-bottom: 20px; }
-  .select { width: 100%; min-width: 0; min-height: 48px; }
+  .stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 12px;
+    gap: 12px;
+  }
+  .main { grid-column: 1 / -1; gap: 12px; }
+  .panel-left, .panel-right { width: auto; }
+  .row.split { align-items: stretch; flex-direction: column; gap: 6px; padding-bottom: 10px; }
+  .select { width: 100%; min-width: 0; min-height: 44px; height: 44px; padding: 0 12px; }
+  .step { gap: 8px; }
+  .step-head { gap: 8px; }
+  .badge { width: 22px; height: 22px; font-size: 12px; }
   .digits-row { gap: 8px; }
   .digits {
     min-width: 0;
-    height: 88px;
-    padding: 0 10px;
-    font-size: clamp(38px, 12vw, 46px);
-    letter-spacing: 0.22em;
+    height: 60px;
+    padding: 0 8px;
+    font-size: clamp(32px, 9vw, 38px);
+    letter-spacing: 0.18em;
   }
-  .digits-enter { flex-basis: 78px; min-height: 88px; }
-  .student { align-items: stretch; flex-direction: column; gap: 12px; padding: 16px; }
-  .name { font-size: 21px; }
+  .digits-enter { flex-basis: 70px; min-height: 60px; padding: 0 8px; border-radius: 12px; }
+  .student { align-items: stretch; flex-direction: column; gap: 8px; padding: 10px; }
+  .name { font-size: 18px; }
   .roll-full { white-space: normal; overflow-wrap: anywhere; }
   .branch { min-width: 0; }
   .plain.dark { flex: 1; width: auto; min-width: 0; }
-  .ids-input { min-width: 0; height: 60px; padding: 0 16px; font-size: 20px; }
-  .save { min-height: 56px; }
-  .ghost, .custom-save { min-height: 48px; }
+  .ids-input { min-width: 0; height: 48px; padding: 0 12px; font-size: 18px; }
+  .main-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: 8px; }
+  .main-actions > div { display: flex; }
+  .main-actions .save { min-width: 0; height: 48px; min-height: 48px; font-size: 17px; }
+  .main-actions .ghost { height: 48px; min-height: 48px; padding: 0 12px; }
+  .custom-save { min-height: 48px; }
+  .notice { padding: 10px 12px; font-size: 14px; }
+  .panel { padding: 9px 8px 6px; border-radius: 10px; }
+  .panel header { gap: 4px; margin-bottom: 5px; }
+  .panel h2 { font-size: 10px; letter-spacing: 0.1em; }
+  .panel ul { max-height: 18dvh; }
+  .panel li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 6px 0; font-size: 12px; }
+  .panel-entry { flex-wrap: wrap; gap: 5px; }
+  .panel-entry-details { font-size: 11px; }
+  .panel-entry-error { font-size: 11px; }
+  .chip { font-size: 9px; padding: 2px 6px; }
+  .mini { min-height: 40px; padding: 0 8px; font-size: 11px; }
+  .empty { font-size: 11px; }
+  .clear-local { min-height: 40px; margin-top: 4px; padding: 4px 0; font-size: 10px; }
   .dialog-close { flex-basis: 44px; width: 44px; height: 44px; }
   .custom-dialog-head { gap: 10px; margin-bottom: 18px; }
   .custom-dialog .dialog-actions { position: sticky; bottom: 0; padding: 12px 0 0; background: var(--surface); }
@@ -242,8 +268,7 @@ tr.dim td { opacity: 0.6; }
 }
 
 @media (max-width: 360px) {
-  .stage { padding-right: 12px; padding-left: 12px; }
-  .digits { padding: 0 6px; font-size: 38px; letter-spacing: 0.18em; }
-  .digits-enter { flex-basis: 72px; }
+  .digits { padding: 0 6px; font-size: 32px; letter-spacing: 0.15em; }
+  .digits-enter { flex-basis: 64px; }
   .branch { align-items: stretch; flex-direction: column; gap: 8px; }
 }

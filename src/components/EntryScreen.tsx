@@ -497,7 +497,7 @@ export default function EntryScreen() {
                 maxLength={200}
                 value={branch}
                 disabled={!student}
-                onChange={(e) => setBranch(e.target.value)}
+                readOnly
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
                     e.preventDefault();
@@ -534,10 +534,11 @@ export default function EntryScreen() {
           <div className="notice" role="alert">{message}</div>
         )}
 
-        <button type="button" className="save" onClick={() => void submit()} disabled={!photographerId}>Save ↵</button>
-
-        <div>
-          <button ref={customButtonRef} type="button" className="ghost" onClick={openCustom}>Custom +</button>
+        <div className="main-actions">
+          <button type="button" className="save" onClick={() => void submit()} disabled={!photographerId}>Save ↵</button>
+          <div>
+            <button ref={customButtonRef} type="button" className="ghost" onClick={openCustom}>Custom +</button>
+          </div>
         </div>
       </main>
 
