@@ -10,4 +10,4 @@ npm run build
 
 ## Deployed on Vercel ->
 
-<a href="[https://btp-desk.vercel.app/](https://btp-desk-deployed.vercel.app/)" target="_blank">URL</a>
+<a href="https://btp-desk-deployed.vercel.app/" target="_blank">BTP-Desk</a>
