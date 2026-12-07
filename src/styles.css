@@ -185,3 +185,65 @@ tr.dim td { opacity: 0.6; }
   .digits { height: 88px; padding: 0 14px; font-size: 46px; }
   .digits-enter { flex-basis: 82px; min-height: 88px; padding: 0 6px; font-size: 14px; }
 }
+
+@media (max-width: 790px) {
+  .stage { gap: 24px; }
+  .main { min-width: 0; gap: 24px; }
+  .panel { min-width: 0; }
+  .panel ul { max-height: 40dvh; }
+  .panel li { min-width: 0; }
+  .panel-entry { min-width: 0; }
+  .panel-entry-details {
+    overflow: visible;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    white-space: normal;
+  }
+  .mini, .clear-local { min-height: 44px; }
+  .choose button { min-height: 44px; }
+  .dialog-scrim {
+    align-items: flex-start;
+    overflow-y: auto;
+    padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+  }
+  .custom-dialog {
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - max(24px, env(safe-area-inset-top) + env(safe-area-inset-bottom)));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+@media (max-width: 600px) {
+  .stage { padding: 20px 14px; gap: 20px; }
+  .row.split { align-items: stretch; flex-direction: column; gap: 10px; padding-bottom: 20px; }
+  .select { width: 100%; min-width: 0; min-height: 48px; }
+  .digits-row { gap: 8px; }
+  .digits {
+    min-width: 0;
+    height: 88px;
+    padding: 0 10px;
+    font-size: clamp(38px, 12vw, 46px);
+    letter-spacing: 0.22em;
+  }
+  .digits-enter { flex-basis: 78px; min-height: 88px; }
+  .student { align-items: stretch; flex-direction: column; gap: 12px; padding: 16px; }
+  .name { font-size: 21px; }
+  .roll-full { white-space: normal; overflow-wrap: anywhere; }
+  .branch { min-width: 0; }
+  .plain.dark { flex: 1; width: auto; min-width: 0; }
+  .ids-input { min-width: 0; height: 60px; padding: 0 16px; font-size: 20px; }
+  .save { min-height: 56px; }
+  .ghost, .custom-save { min-height: 48px; }
+  .dialog-close { flex-basis: 44px; width: 44px; height: 44px; }
+  .custom-dialog-head { gap: 10px; margin-bottom: 18px; }
+  .custom-dialog .dialog-actions { position: sticky; bottom: 0; padding: 12px 0 0; background: var(--surface); }
+  .custom-dialog .danger { min-height: 48px; }
+}
+
+@media (max-width: 360px) {
+  .stage { padding-right: 12px; padding-left: 12px; }
+  .digits { padding: 0 6px; font-size: 38px; letter-spacing: 0.18em; }
+  .digits-enter { flex-basis: 72px; }
+  .branch { align-items: stretch; flex-direction: column; gap: 8px; }
+}
